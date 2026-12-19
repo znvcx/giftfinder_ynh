@@ -1,0 +1,70 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "giftfinder"
+name = "GiftFinder"
+description.en = "Keep track of what people love and get gift ideas they don't already own"
+description.fr = "Note les goûts de tes proches et trouve des cadeaux qu'ils n'ont pas déjà"
+
+version = "0.1.0~ynh1"
+
+maintainers = ["znvcx"]
+
+[upstream]
+license = "MIT"
+code = "https://github.com/znvcx/giftfinder"
+
+[integration]
+yunohost = ">= 12.1.17"
+helpers_version = "2.1"
+architectures = "all"
+multi_instance = true
+ldap = false
+sso = false
+disk = "150M"
+ram.build = "300M"
+ram.runtime = "150M"
+
+[install]
+    [install.domain]
+    type = "domain"
+
+    [install.path]
+    type = "path"
+    default = "/giftfinder"
+
+    [install.init_main_permission]
+    type = "group"
+    default = "visitors"
+
+    [install.allow_registration]
+    ask.en = "Allow anyone to create an account?"
+    ask.fr = "Autoriser n'importe qui à créer un compte ?"
+    help.en = "If not, an invitation link from a member is enough to sign up. You can change this later in the app's administration page. In both cases, the setup code shown after installation lets you create the administrator account."
+    help.fr = "Sinon, un lien d'invitation envoyé par un membre suffit pour s'inscrire. Ce réglage se change ensuite dans la page d'administration de l'application. Dans les deux cas, le code d'installation affiché à la fin permet de créer le compte administrateur."
+    type = "boolean"
+    default = false
+
+[resources]
+    [resources.sources.main]
+    url = "https://github.com/znvcx/giftfinder/archive/refs/tags/v0.1.0.tar.gz"
+    sha256 = "99704b90cd0151c8d929acf93fc49134a8d92e0ab39fb8d33fd4ed4940636b8b"
+    autoupdate.strategy = "latest_github_release"
+
+    [resources.system_user]
+
+    [resources.install_dir]
+
+    [resources.data_dir]
+
+    [resources.permissions]
+    main.url = "/"
+
+    [resources.ports]
+
+    [resources.nodejs]
+    version = "22"
+
+    [resources.apt]
+    packages = "sqlite3"
