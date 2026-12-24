@@ -7,7 +7,7 @@ name = "GiftFinder"
 description.en = "Keep track of what people love and get gift ideas they don't already own"
 description.fr = "Note les goûts de tes proches et trouve des cadeaux qu'ils n'ont pas déjà"
 
-version = "0.5.17~ynh1"
+version = "0.6.1~ynh1"
 
 maintainers = ["znvcx"]
 
@@ -48,8 +48,8 @@ ram.runtime = "150M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/znvcx/giftfinder/archive/refs/tags/v0.5.17.tar.gz"
-    sha256 = "6dafce0ad9fd3f5a419dec788a0d3f2c2f9947624f978e359c0de2be13b1fa5b"
+    url = "https://github.com/znvcx/giftfinder/archive/refs/tags/v0.6.1.tar.gz"
+    sha256 = "f723cf2a39451b0cd8d3e9872c358b274c459c2f285d32d1a60951f9ec6acabc"
     autoupdate.strategy = "latest_github_release"
 
     [resources.system_user]
